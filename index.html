@@ -138,6 +138,13 @@
   .btn{ display:inline-block; font-family:var(--font-mono); font-size:0.88rem; text-decoration:none; color:var(--paper); background:var(--green); padding:0.8rem 1.4rem; transition:background 0.15s ease; }
   .btn:hover{ background:var(--green-bright); }
   .foot-mono{ font-family:var(--font-mono); font-size:0.78rem; color:var(--stone); }
+  .why h2,.why h3,.why summary{font-family:var(--font-display);line-height:1.25}
+  .why h2{font-size:clamp(1.6rem,4vw,2.25rem);margin:.5rem 0}
+  .step{display:grid;grid-template-columns:6rem 1fr;border-top:1px solid var(--rule);padding:1rem 0;margin:0}
+  .step strong{font: .85rem/2 var(--font-mono);color:var(--green)}
+  .why summary{cursor:pointer;color:var(--green);padding:.85rem 0;border-block:1px solid var(--rule)}
+  .why .note{font-size:.87rem;margin:1.4rem 0 0}
+  @media(max-width:520px){.step{grid-template-columns:1fr;gap:.25rem}}
 </style>
 </head>
 <body>
@@ -151,8 +158,8 @@
 
 <section class="hook">
   <div class="wrap">
-    <h1>More revenue for your clients — no hire required.</h1>
-    <p class="sub">We run the email and lifecycle programs that keep their customers coming back — under your brand.</p>
+    <h1>Offer email marketing without hiring a specialist.</h1>
+    <p class="sub">We build and manage Klaviyo email programmes for your ecommerce clients. You present the work under your brand.</p>
   </div>
 </section>
 
@@ -165,17 +172,17 @@
         <span class="ledger-name">Pilot</span>
         <span class="ledger-price mono">$500</span>
       </div>
-      <span class="ledger-time">~6 days turnaround</span>
+      <span class="ledger-time">About six days from account access</span>
       <ul class="ledger-lines">
         <li>A full audit of one client's current setup — what's working, what isn't</li>
         <li>One flow, fully built and ready to launch — welcome or abandoned cart</li>
       </ul>
     </div>
 
-    <div class="ledger-connector">↓ &nbsp; most agencies move here next</div>
+    <div class="ledger-connector">Optional monthly support</div>
 
     <div class="ledger-item--raised">
-      <div class="ledger-tag">Where the revenue compounds</div>
+      <div class="ledger-tag">For one ecommerce client</div>
       <div class="ledger-head">
         <span class="ledger-name">Retainer</span>
         <span class="ledger-price mono">$1,500–2,000/mo</span>
@@ -192,27 +199,31 @@
 
 <section class="context">
   <div class="wrap">
-    <p>Most of the time, this work simply doesn't happen — or it's handed to whoever on the team has room, usually badly. We run it instead, under your name. Your client never knows we exist.</p>
+    <p>Your team approves the copy, design and timing before anything goes live. We handle the build and testing in your client’s account.</p>
   </div>
 </section>
 
-<section class="why">
-  <div class="wrap why-grid">
-    <div>
-      <p class="section-label">Why us</p>
-    </div>
-    <div>
-      <blockquote>No hiring. No managing. Just more revenue in a relationship you already have — running quietly under your brand.</blockquote>
-      <p class="note" style="margin-top:1.1rem;">The pilot means you're not taking this on faith. You see the work before anything becomes ongoing.</p>
-    </div>
+<section class="why" id="cart-review">
+  <div class="wrap">
+    <p class="section-label">Independent review &nbsp; / &nbsp; BUBS Naturals</p>
+    <h2>What if the shopper skips the video?</h2>
+    <p>We left a $43 order of creatine monohydrate at checkout on the BUBS Naturals website. Three emails arrived over the next two days.</p>
+    <p class="step"><strong>19 July</strong><span>The reminder showed the product, price and checkout link.</span></p>
+    <p class="step"><strong>20 July</strong><span>A founder video came with a promise to “sweeten the deal”. For anyone skipping the video, the written copy left the offer unclear.</span></p>
+    <p class="step"><strong>21 July</strong><span>The email spelled out 20% off and said the code would expire soon.</span></p>
+    <h3>One change to test in email two</h3>
+    <blockquote>Still deciding on the creatine? You can return to your cart below. If you have a question about the product, just reply and we’ll help.</blockquote>
+    <p>Give shoppers a clear next step without bringing the discount forward.</p>
+    <details><summary>How we’d judge the result</summary><p>Keep the video, checkout link, timing and discount unchanged. Randomly split eligible shoppers before email two and compare orders and contribution after discounts and variable costs per shopper over seven days. If clicks rise but contribution falls, keep the original.</p></details>
+    <p class="note">One checkout, July 2026. We didn’t assess the video or have access to sales data. Independent concept work, not affiliated with or commissioned by BUBS Naturals.</p>
   </div>
 </section>
 
 <section class="closing">
   <div class="wrap">
-    <p class="line">One client. One pilot. See the results before anything's ongoing.</p>
+    <p class="line">Which client would you start with?</p>
     <div class="contact-block">
-      <a class="btn" href="mailto:founder@anchorr.me?subject=Let's talk email for your clients">Start with the pilot</a>
+      <a class="btn" href="mailto:founder@anchorr.me?subject=Let%27s%20talk%20email%20for%20your%20clients">Discuss a client</a>
       <span class="foot-mono">Anchorr — email &amp; lifecycle marketing for agencies</span>
     </div>
   </div>
