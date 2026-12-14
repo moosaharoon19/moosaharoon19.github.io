@@ -1,233 +1,114 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anchorr — Email &amp; lifecycle marketing for agencies</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anchorr — White-label Klaviyo email marketing for agencies</title>
+<meta name="description" content="Offer Klaviyo email marketing under your agency’s name. Anchorr audits, writes and builds flows and campaigns for your ecommerce clients. Start with a $500 pilot.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,48,400;0,48,600;1,48,400&amp;display=swap">
 <style>
-  :root{
-    --paper:#f2efe6;
-    --paper-raised:#eae6d9;
-    --ink:#17180f;
-    --ink-soft:#47453c;
-    --stone:#6b6656;
-    --green:#173a2c;
-    --green-bright:#2f6e52;
-    --rule: rgba(23,24,15,0.16);
-    --maxw:760px;
-
-    --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-    --font-body: 'Source Serif 4', Georgia, 'Iowan Old Style', 'Times New Roman', serif;
-    --font-mono: 'IBM Plex Mono', 'SF Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
-  }
-  *{box-sizing:border-box;}
-  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms!important; transition-duration:.001ms!important;} }
-
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--font-body);
-    font-size:1.05rem;
-    line-height:1.65;
-  }
-  a{ color:var(--green); }
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--green); outline-offset:3px; }
-
-  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 1.5rem; }
-  .mono{ font-family:var(--font-mono); }
-
-  .masthead{ border-bottom:2px solid var(--ink); padding:1.6rem 0 1rem; }
-  .masthead .wrap{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; }
-  .brand{ font-family:var(--font-display); font-weight:700; font-size:1.3rem; letter-spacing:-0.01em; }
-  .masthead .meta{ font-family:var(--font-mono); font-size:0.75rem; color:var(--stone); letter-spacing:0.04em; }
-
-  /* hook */
-  .hook{ padding:3.6rem 0 2.6rem; border-bottom:1px solid var(--rule); }
-  .hook h1{
-    font-family:var(--font-display);
-    font-weight:600;
-    font-size:clamp(1.9rem, 4.4vw, 2.6rem);
-    line-height:1.2;
-    letter-spacing:-0.01em;
-    max-width:16ch;
-    margin:0 0 1rem;
-  }
-  .hook .sub{
-    font-family:var(--font-body);
-    font-size:1.1rem;
-    color:var(--ink-soft);
-    max-width:44ch;
-    margin:0;
-  }
-
-  .section-label{
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--stone);
-    margin:0 0 1.6rem;
-  }
-
-  /* scope / ledger */
-  .scope{ padding:3rem 0; border-bottom:1px solid var(--rule); background:var(--paper-raised); }
-
-  .ledger-item{
-    padding:1.7rem 0 1.7rem 1.2rem;
-    border-top:1px solid var(--rule);
-    border-left:2px solid var(--green);
-  }
-
-  .ledger-connector{
-    text-align:center;
-    padding:0.9rem 0;
-    font-family:var(--font-mono);
-    font-size:0.74rem;
-    color:var(--stone);
-    letter-spacing:0.04em;
-  }
-
-  .ledger-item--raised{
-    background:var(--paper);
-    border-top:none;
-    border-left:3px solid var(--green);
-    border-radius:3px;
-    box-shadow:0 6px 18px rgba(23,24,15,0.10);
-    padding:1.9rem 1.6rem 1.9rem 1.5rem;
-    margin-bottom:0.2rem;
-  }
-  .ledger-item--raised .ledger-tag{
-    font-family:var(--font-mono);
-    font-size:0.7rem;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    color:var(--green);
-    margin-bottom:0.6rem;
-  }
-
-  .ledger-head{ display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem 1rem; margin-bottom:0.9rem; }
-  .ledger-name{ font-family:var(--font-display); font-weight:600; font-size:1.28rem; }
-  .ledger-price{ font-family:var(--font-mono); font-size:1.02rem; color:var(--green); white-space:nowrap; }
-  .ledger-time{ font-family:var(--font-mono); font-size:0.78rem; color:var(--stone); display:block; margin-bottom:0.9rem; }
-  .ledger-lines{ list-style:none; margin:0; padding:0; }
-  .ledger-lines li{ position:relative; padding-left:1.3rem; margin-bottom:0.5rem; color:var(--ink-soft); font-size:0.99rem; }
-  .ledger-lines li::before{ content:"—"; position:absolute; left:0; font-family:var(--font-mono); color:var(--green); }
-
-  /* context / relocated explanation */
-  .context{ padding:2.6rem 0; border-bottom:1px solid var(--rule); }
-  .context p{ font-family:var(--font-body); color:var(--ink-soft); max-width:56ch; margin:0; font-size:1.02rem; }
-
-  /* why */
-  .why{ padding:3rem 0; border-bottom:1px solid var(--rule); }
-  .why-grid{ display:grid; grid-template-columns:1fr 2fr; gap:2rem; }
-  @media (max-width:640px){ .why-grid{ grid-template-columns:1fr; gap:1rem; } }
-  .why blockquote{
-    margin:0; font-family:var(--font-display); font-weight:500; font-size:1.15rem; line-height:1.45;
-    color:var(--ink); border-left:2px solid var(--green); padding-left:1.1rem;
-  }
-  .why .note{ color:var(--ink-soft); font-size:1rem; }
-
-  /* closing */
-  .closing{ padding:3.4rem 0 5rem; background:var(--paper-raised); }
-  .closing .line{ font-family:var(--font-display); font-weight:600; font-size:clamp(1.5rem, 3vw, 2rem); margin:0 0 1.2rem; max-width:24ch; }
-  .contact-block{ margin-top:1.6rem; padding-top:1.4rem; border-top:1px solid var(--rule); display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.6rem; }
-  .btn{ display:inline-block; font-family:var(--font-mono); font-size:0.88rem; text-decoration:none; color:var(--paper); background:var(--green); padding:0.8rem 1.4rem; transition:background 0.15s ease; }
-  .btn:hover{ background:var(--green-bright); }
-  .foot-mono{ font-family:var(--font-mono); font-size:0.78rem; color:var(--stone); }
-  .why h2,.why h3,.why summary{font-family:var(--font-display);line-height:1.25}
-  .why h2{font-size:clamp(1.6rem,4vw,2.25rem);margin:.5rem 0}
-  .step{display:grid;grid-template-columns:6rem 1fr;border-top:1px solid var(--rule);padding:1rem 0;margin:0}
-  .step strong{font: .85rem/2 var(--font-mono);color:var(--green)}
-  .why summary{cursor:pointer;color:var(--green);padding:.85rem 0;border-block:1px solid var(--rule)}
-  .why .note{font-size:.87rem;margin:1.4rem 0 0}
-  @media(max-width:520px){.step{grid-template-columns:1fr;gap:.25rem}}
+:root{--paper:#f8f6ef;--ink:#143c32;--body:#384c44;--line:#cbd0c4;--soft:#edf0e7;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--body);font:400 17px/1.6 'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1120px,88%);margin:auto}
+a{color:inherit;text-underline-offset:5px}a:hover,summary:hover{color:#865a23}a:focus-visible,summary:focus-visible{outline:2px solid #b98545;outline-offset:5px}
+header,nav,.actions,footer .wrap,.price{display:flex;align-items:center;gap:2rem}header,footer .wrap,.price{justify-content:space-between}
+header{min-height:88px;border-bottom:1px solid var(--line);color:var(--ink)}header a,.actions a{text-decoration:none;font-weight:600;font-size:15px}
+.brand{display:flex;align-items:center;gap:9px;font:600 34px/1 var(--serif);letter-spacing:-1.6px;padding-top:6px}.brand svg{margin-top:-8px;width:29px}
+nav a:last-child{border-left:1px solid var(--line);padding-left:2rem}.arrow{margin-left:.45rem;font-family:Arial,sans-serif}
+h1,h2,h3,p,blockquote{margin:0}h1,h2,h3,blockquote,.price{color:var(--ink)}h1,h2,blockquote{font-family:var(--serif);font-weight:400;letter-spacing:-.042em;line-height:1.06;text-wrap:balance}
+.hero{display:grid;grid-template-columns:56% 44%;align-items:center;padding:clamp(60px,7vw,96px) 0}
+h1{font-size:clamp(58px,6.8vw,88px);line-height:.99}em{font-weight:400;color:#346451}.hero p{font-size:clamp(17px,1.52vw,19px);max-width:46ch;margin:22px 5% 30px 0;line-height:1.55}.sail{width:100%;color:var(--ink)}
+.actions{gap:26px;flex-wrap:wrap;color:var(--ink)}.btn{display:inline-block;border-radius:7px;background:var(--ink);color:white;padding:14px 22px}.btn:hover{color:white;background:#305849}.actions a+a{border-bottom:1px solid #829487}
+section{scroll-margin-top:12px}.services{background:var(--soft);border-block:1px solid var(--line)}.pad{padding-block:clamp(52px,6vw,82px)}h2{font-size:clamp(38px,4.25vw,58px)}h3{font-size:20px;letter-spacing:-.03em;font-weight:600}.intro{margin-top:9px;max-width:64ch}.offers{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #bac6b8;padding-top:32px;margin-top:32px}.offers article:first-child{padding-right:9%}.offers article+article{border-left:1px solid #bac6b8;padding-left:9%}
+.price{gap:12px;flex-wrap:wrap;align-items:baseline}.price b{font-weight:600;font-size:22px;letter-spacing:-.04em}.price small{font-size:14px;font-weight:500;letter-spacing:0}.terms,.note{font-size:14px;color:#52635a;margin:6px 0 0}ul{list-style:none;padding:0;margin:22px 0 0}li{padding:5px 0 5px 23px;position:relative;font-size:16px}li:before{content:'—';position:absolute;left:0;color:#486453}
+.review{display:grid;grid-template-columns:40% 1fr;gap:8%}.kicker{font-size:14px;font-weight:600;color:#476451;margin-bottom:22px}.review h2{margin-bottom:16px}.step{display:grid;grid-template-columns:65px 1fr;gap:10px;padding:15px 0;border-top:1px solid var(--line);font-size:16px}.step b{color:var(--ink);font-weight:600}.review h3{margin:20px 0 12px}blockquote{font-size:26px;line-height:1.28;letter-spacing:-.022em;border-left:2px solid #b58a50;padding-left:20px;margin:16px 0 24px}details{border-block:1px solid var(--line);font-size:16px}summary{padding:15px 0;cursor:pointer;font-weight:600;color:var(--ink)}details p{padding-bottom:18px}.note{margin-top:22px}
+footer{background:var(--ink);color:var(--paper)}footer h2,footer a:hover{color:inherit}footer a{font-size:clamp(19px,2.1vw,26px);white-space:nowrap}footer p{margin-top:12px;color:#dee5da;max-width:50ch}footer a:focus-visible{outline-color:white}
+@media(max-width:960px){.wrap{width:90%}.price{display:block}.price b{display:block;margin-top:7px}.review{gap:5%}.actions{gap:18px}.btn{padding:13px 16px}footer .wrap{align-items:start;flex-direction:column;gap:20px}}
+@media(max-width:760px){header{min-height:72px;gap:10px}nav{gap:16px}nav a:last-child{border:0;padding:0}nav a:nth-child(2){display:none}.brand{font-size:28px;gap:5px}.brand svg{width:23px}header a,.actions a{font-size:14px}.hero,.offers,.review{display:block}.hero{padding:52px 0 24px}h1{font-size:clamp(43px,12.8vw,72px)}.hero p{margin:16px 0 24px;max-width:46ch}.sail{display:block;width:min(79%,330px);margin:22px auto 0}.offers{padding-top:24px;margin-top:24px}.offers article:first-child{padding:0 0 26px}.offers article+article{border:0;border-top:1px solid var(--line);padding:24px 0 0}.price{display:flex;gap:4px 14px}.price b{margin:0;font-size:20px}ul{margin-top:12px}.review article{margin-top:26px}.step{grid-template-columns:56px 1fr}.kicker{margin-bottom:16px}.wrap{width:88%}}
+@media(max-width:400px){nav a:first-child{display:none}.actions{gap:14px}.btn{padding:12px}.actions a{font-size:13px}.arrow{margin-left:3px}}
 </style>
 </head>
 <body>
-
-<div class="masthead">
-  <div class="wrap">
-    <span class="brand">Anchorr</span>
-    <span class="meta">Scope of work — for agencies</span>
+<header class="wrap">
+  <a href="/" class="brand"><svg viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="5.8" r="4"/><path d="M16 10v23M9 14h14M2 21Q3 30 16 33Q29 30 30 21M2 26v-6l5 3m18 0 5-3v6"/></svg>Anchorr</a>
+  <nav aria-label="Main"><a href="#services">Pricing</a><a href="#cart-review">Sample audit</a><a href="mailto:founder@anchorr.me">Get in touch<span class="arrow" aria-hidden="true">↗</span></a></nav>
+</header>
+<main>
+<section class="hero wrap">
+  <div>
+    <h1>Your agency’s<br><em>email partner.</em></h1>
+    <p>We write, build and manage Klaviyo emails for your ecommerce clients. You offer the service under your own name without hiring an in-house specialist.</p>
+    <div class="actions"><a class="btn" href="mailto:founder@anchorr.me?subject=Klaviyo%20for%20a%20client">Discuss a client<span class="arrow" aria-hidden="true">↗</span></a><a href="#cart-review">See a sample audit</a></div>
   </div>
-</div>
-
-<section class="hook">
-  <div class="wrap">
-    <h1>Offer email marketing without hiring a specialist.</h1>
-    <p class="sub">We build and manage Klaviyo email programmes for your ecommerce clients. You present the work under your brand.</p>
-  </div>
+  <svg class="sail" viewBox="0 0 480 390" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<defs>
+ <pattern id="etch" patternUnits="userSpaceOnUse" width="4" height="4" patternTransform="rotate(24)"><path d="M0 0V4" stroke-width="1.35"/></pattern>
+ <pattern id="shade" patternUnits="userSpaceOnUse" width="3" height="3" patternTransform="rotate(-13)"><path d="M0 0V3" stroke-width="1.1"/></pattern>
+ <pattern id="sky" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H4" stroke="#b5884a" stroke-width="2.1"/></pattern>
+ <path id="bird" d="M0 0Q8 -2 13 5Q17 -2 26 -4Q18 0 13 7Q7 1 0 0" fill="currentColor"/>
+</defs>
+<circle cx="325" cy="151" r="77" fill="url(#sky)" stroke="none"/>
+<g stroke-width=".75" opacity=".67"><path d="M5 282h458M35 278h58l26 -5 35 5h35m124 -3 34 -2 21 -5 24 3 21 6h42M367 278h61M23 285h85m254 0h112M78 289h74m262 0h31M37 204h77m-58 -4h90M353 116h96m-88 4h65M67 231h54m260 -22h56"/></g>
+<use href="#bird" transform="translate(76 128) rotate(-10) scale(.9)"/><use href="#bird" transform="translate(111 111) rotate(12) scale(.63)"/><use href="#bird" transform="translate(128 140) scale(.48)"/>
+<g stroke-width="1.6">
+<path d="M252 16L240 300M255 32L243 294M253 31L83 297M254 31L377 284"/>
+<path d="M251 21C237 10 229 26 208 18L251 32Z" fill="currentColor"/>
+<path d="M246 47Q143 194 102 280Q152 256 234 261Q212 170 246 47Z" fill="var(--paper)"/>
+<path d="M246 47Q213 181 234 261L204 261Q197 172 246 47M103 279Q161 248 215 247L231 260Q165 253 103 279" fill="url(#etch)" stroke-width=".6"/>
+<path d="M250 50Q332 149 349 251Q299 247 247 271Q271 171 250 50Z" fill="var(--paper)"/>
+<path d="M250 50Q309 151 308 249L247 271Q272 168 250 50" fill="url(#shade)" stroke-width=".6"/>
+<path d="M248 269Q284 242 346 239L349 251Q307 247 248 269" fill="url(#etch)" stroke-width=".65"/>
+<path d="M245 67Q169 187 157 258Q180 236 222 228Q210 158 245 67" fill="var(--paper)"/>
+<path d="M245 67Q205 174 208 229L222 228Q209 156 245 67" fill="url(#shade)" stroke-width=".7"/>
+<path d="M241 274L357 251M243 276L356 253M112 277L87 300M234 261L239 287M356 253L345 290M351 254L317 289M251 39L390 284M250 36L76 300" stroke-width="1"/>
+</g>
+<g stroke-width=".7"><path d="M126 235Q142 228 167 224M142 206L181 198M164 171L196 166M188 134L211 130M171 216Q194 204 219 204M184 181Q203 172 220 173M199 146L225 140M218 108L234 105M255 237Q296 220 342 222M258 208Q290 194 334 192M260 175Q292 163 322 162M259 142Q286 133 309 134M257 110L292 104M254 81L271 78"/>
+<path d="M122 295L122 285Q224 298 372 271L374 282M159 288v11m34 -9v9m105 -17v10m43 -16v12M73 295L234 291M241 270L185 298M245 271L283 295"/></g>
+<path d="M175 299L190 283L220 282L225 276L263 275L287 287L302 290Z" fill="var(--paper)" stroke-width="1.8"/>
+<path d="M189 288L225 286L226 280L260 279L277 288M203 290h8m6 -1h8m8 -1h8m7 -1h8" stroke-width="3"/>
+<path d="M79 297Q231 305 394 278L360 307Q281 327 115 311Z" fill="currentColor"/>
+<path d="M99 301Q240 309 382 283M133 311Q262 316 365 297" stroke="var(--paper)" stroke-width="2"/>
+<g stroke-width="1.3"><path d="M10 303L89 302M396 299l52 -3M34 312q53 -6 113 3m168 -3q54 -10 129 -4M15 317Q60 313 111 318T217 320T341 315T469 310M48 323l62 -2 74 5 106 -6 46 1 34 -6 60 2M81 330l45 -2 76 5 79 -7 51 -1m14 0 53 -5m-345 13 35 1m39 2 43 -1 71 5 60 -7 69 -4M114 341l91 1m52 -1 55 -4 25 -2m-167 12 53 1 83 -6M203 354l69 -5m-41 10 23 -1"/></g>
+<path d="M98 317l99 12 133 -13 -89 19 -54 -4 57 9 -34 4 73 -6 -31 -2 109 -22 -109 7Z" fill="url(#etch)" stroke="none"/>
+</svg>
 </section>
-
-<section class="scope">
-  <div class="wrap">
-    <p class="section-label">Scope of work</p>
-
-    <div class="ledger-item">
-      <div class="ledger-head">
-        <span class="ledger-name">Pilot</span>
-        <span class="ledger-price mono">$500</span>
-      </div>
-      <span class="ledger-time">About six days from account access</span>
-      <ul class="ledger-lines">
-        <li>A full audit of one client's current setup — what's working, what isn't</li>
-        <li>One flow, fully built and ready to launch — welcome or abandoned cart</li>
-      </ul>
-    </div>
-
-    <div class="ledger-connector">Optional monthly support</div>
-
-    <div class="ledger-item--raised">
-      <div class="ledger-tag">For one ecommerce client</div>
-      <div class="ledger-head">
-        <span class="ledger-name">Retainer</span>
-        <span class="ledger-price mono">$1,500–2,000/mo</span>
-      </div>
-      <span class="ledger-time">ongoing, month to month</span>
-      <ul class="ledger-lines">
-        <li>Up to five core flows, built and maintained</li>
-        <li>2–4 campaigns a month — promotions, launches, newsletters</li>
-        <li>A report you can hand straight to the client, every month</li>
-      </ul>
-    </div>
+<section class="services" id="services"><div class="wrap pad">
+  <h2>Scope &amp; pricing</h2>
+  <p class="intro">Choose a one-off project or ongoing support. Prices are in USD per ecommerce client.</p>
+  <div class="offers">
+    <article>
+      <div class="price"><h3>One-off pilot</h3><b>$500</b></div>
+      <p class="terms">About six days from account access</p>
+      <ul><li>A full audit of your client’s Klaviyo account, with fixes ranked by priority</li><li>One welcome or abandoned cart flow, written, built and tested for your approval</li></ul>
+    </article>
+    <article>
+      <div class="price"><h3>Monthly retainer</h3><b>$1,500–2,000 <small>/ month</small></b></div>
+      <p class="terms">Month to month</p>
+      <ul><li>Up to five core flows built, tested and maintained</li><li>Two to four campaigns a month, from product launches to newsletters</li><li>A monthly report you can share with your client under your own name</li></ul>
+    </article>
   </div>
-</section>
-
-<section class="context">
-  <div class="wrap">
-    <p>Your team approves the copy, design and timing before anything goes live. We handle the build and testing in your client’s account.</p>
-  </div>
-</section>
-
-<section class="why" id="cart-review">
-  <div class="wrap">
-    <p class="section-label">Independent review &nbsp; / &nbsp; BUBS Naturals</p>
+</div></section>
+<section class="review wrap pad" id="cart-review">
+  <div>
+    <p class="kicker">Independent audit &nbsp; / &nbsp; BUBS Naturals</p>
     <h2>What if the shopper skips the video?</h2>
-    <p>We left a $43 order of creatine monohydrate at checkout on the BUBS Naturals website. Three emails arrived over the next two days.</p>
-    <p class="step"><strong>19 July</strong><span>The reminder showed the product, price and checkout link.</span></p>
-    <p class="step"><strong>20 July</strong><span>A founder video came with a promise to “sweeten the deal”. For anyone skipping the video, the written copy left the offer unclear.</span></p>
-    <p class="step"><strong>21 July</strong><span>The email spelled out 20% off and said the code would expire soon.</span></p>
-    <h3>One change to test in email two</h3>
-    <blockquote>Still deciding on the creatine? You can return to your cart below. If you have a question about the product, just reply and we’ll help.</blockquote>
-    <p>Give shoppers a clear next step without bringing the discount forward.</p>
-    <details><summary>How we’d judge the result</summary><p>Keep the video, checkout link, timing and discount unchanged. Randomly split eligible shoppers before email two and compare orders and contribution after discounts and variable costs per shopper over seven days. If clicks rise but contribution falls, keep the original.</p></details>
-    <p class="note">One checkout, July 2026. We didn’t assess the video or have access to sales data. Independent concept work, not affiliated with or commissioned by BUBS Naturals.</p>
+    <p>We left $43 worth of creatine in a BUBS Naturals checkout. Three emails arrived over two days. The second gave us a question worth testing.</p>
   </div>
+  <article>
+    <p class="step"><b>19 July</b><span>A reminder showed the product, price and a link back to checkout.</span></p>
+    <p class="step"><b>20 July</b><span>The co-founder offered to “sweeten the deal” and linked to a video. The email didn’t explain the offer in writing.</span></p>
+    <p class="step"><b>21 July</b><span>The final email spelled out the 20% discount and said the code would expire soon.</span></p>
+    <h3>What we’d test in the second email</h3>
+    <p>Give shoppers who skip the video a clear way back to their cart. Keep the discount for the final email.</p>
+    <blockquote>“Still deciding on the creatine? You can return to your cart below. If you have a question about the product, just reply and we’ll help.”</blockquote>
+    <details><summary>How we’d measure the result</summary><p>Split eligible shoppers randomly into two groups. Change only the opening copy in the second email. Keep the video, checkout link, timing and discount identical.</p><p>Over seven days, compare orders and profit per shopper after discounts and variable costs. More clicks alone wouldn’t justify switching.</p></details>
+    <p class="note">Based on one checkout in July 2026. We reviewed the emails only, without access to video content or sales data. BUBS Naturals did not commission this review and is not affiliated with Anchorr.</p>
+  </article>
 </section>
-
-<section class="closing">
-  <div class="wrap">
-    <p class="line">Which client would you start with?</p>
-    <div class="contact-block">
-      <a class="btn" href="mailto:founder@anchorr.me?subject=Let%27s%20talk%20email%20for%20your%20clients">Discuss a client</a>
-      <span class="foot-mono">Anchorr — email &amp; lifecycle marketing for agencies</span>
-    </div>
-  </div>
-</section>
-
+</main>
+<footer><div class="wrap pad"><div><h2>Have a client in mind?</h2><p>Send us their store link and what they need help with. We’ll suggest where to start.</p></div><a href="mailto:founder@anchorr.me">founder@anchorr.me<span class="arrow" aria-hidden="true">↗</span></a></div></footer>
 </body>
 </html>
